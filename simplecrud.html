@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <label>My Arrays: </label>
+        <div id="showArray"></div>    
+        
+        <br>
+        <label>Your Output:</label>
+        <div id="myOutput"></div>
+        <br>
+        
+        <p>What would you like to do?</p>
+        <br>
+        
+        <label>Create:</label>
+        <input id="createInput" placeholder="Create">
+        <button onClick="createItem()">Create</button>
+        <hr>
+        <label>Read:</label>
+        <input id="readInput" placeholder="Read. Input number">
+        <button onClick="readItem()">Read</button>
+        <hr>
+        <label>Update:</label>
+        <input id="updateIndex" placeholder="Update">
+        <button onClick="updateItem()">Update</button>
+        <hr>
+        <label>Delete:</label>
+        <input id="deleteIndex" placeholder="Delete">
+        <button onClick="deleteItem()">Delete</button>
+        <hr>
+        
+        <script>
+    let myArray = [];
+
+    
+    function createItem(){
+        let createValue = document.getElementById("createInput").value;
+        myArray.push(createValue);
+        
+        document.getElementById("showArray").innerHTML = myArray.join(", ");
+        document.getElementById("createInput").value = "";
+    }
+    
+    </script>
+    </body>  
+</html>
