@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <label>My Arrays: </label>
+        <div id="showArray"></div>    
+        
+        <br>
+        <label>Your Output:</label>
+        <div id="myOutput"></div>
+        <br>
+        
+        <p>What would you like to do?</p>
+        <br>
+        
+        <label>Create:</label>
+        <input id="createInput" placeholder="Create">
+        <button onClick="createItem()">Create</button>
+        <hr>
+        <label>Read:</label>
+        <input id="readInput" placeholder="Read. Input number">
+        <button onClick="readItem()">Read</button>
+        <br>
+        <br>
+        <label>Update:</label>
+        <input id="updateIndex" placeholder="Update">
+        <button onClick="updateItem()">Update</button>
+        <hr>
+        <label>Delete:</label>
+        <input id="deleteIndex" placeholder="Delete">
+        <button onClick="deleteItem()">Delete</button>
+        <hr>
+        
+        <script>
+    let myArray = ["dog", "cat", 67, 123];
+    document.getElementById("showArray").innerHTML = (myArray.join(", "));
+    
+    function createItem(){
+        let createValue = document.getElementById("createInput").value;
+        myArray.push(createValue);
+        
+        document.getElementById("showArray").innerHTML = myArray.join(", ");
+        document.getElementById("createInput").value = "";
+    }
+    function readItem(){
+        let readInput = document.getElementById("readInput").value -1;
+        let result = myArray[readInput];
+        document.getElementById("myOutput").innerHTML = result;
+    }
+    function updateItem(){
+        let readIndex = document.getElementById("readInput").value - 1;
+        let updateIndex = document.getElementById("updateIndex").value;
+        myArray[readIndex] = updateIndex;
+        document.getElementById("showArray").innerHTML = myArray.join(", ");
+    }
+    function deleteItem(){
+        let deleteIndex = document.getElementById("deleteIndex").value -1;
+        myArray.splice(deleteIndex, 1);
+        document.getElementById("showArray").innerHTML = myArray.join(", ");
+        document.getElementById("deleteIndex").value = "";
+    }
+    
+    </script>
+    </body>  
+</html>
